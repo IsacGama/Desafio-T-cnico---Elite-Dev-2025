@@ -2,6 +2,8 @@
 
 Uma aplicação fullstack para pesquisar filmes e gerenciar uma lista de favoritos, integrando-se com a API do The Movie Database (TMDb).
 
+🌐 **Deploy em Produção**: [https://desafiotecnicoelitedevfrontend.isacgama.tech/](https://desafiotecnicoelitedevfrontend.isacgama.tech/)
+
 ## 📋 Sobre o Projeto
 
 Esta aplicação foi desenvolvida como parte do **Desafio Elite Dev** da Verzel, demonstrando conhecimentos em desenvolvimento Front-End e Back-End, lógica de programação e integração com APIs externas.
@@ -428,7 +430,41 @@ PORT              # Porta do servidor (padrão: 3234)
 VITE_API_URL      # URL da API backend
 ```
 
-## 📚 Documentação da API TMDb
+## � Imagens Docker Públicas
+
+As imagens Docker estão disponíveis publicamente no Docker Hub e são utilizadas no deploy em produção:
+
+- **Backend**: [`isacgama/desafiotecnicoelitedevbackend`](https://hub.docker.com/r/isacgama/desafiotecnicoelitedevbackend)
+- **Frontend**: [`isacgama/desafiotecnicoelitedevfrontend`](https://hub.docker.com/r/isacgama/desafiotecnicoelitedevfrontend)
+
+### Características das Imagens:
+
+- ✅ **Multi-arquitetura**: Suportam x86_64 (Intel/AMD) e ARM64 (Apple Silicon, ARM servers)
+- ✅ **Otimizadas**: Usam Alpine Linux para tamanho reduzido
+- ✅ **Produção**: Mesmas imagens usadas no deploy em produção na Oracle Cloud Infrastructure
+
+### Usar as Imagens:
+
+```bash
+# Pull das imagens
+docker pull isacgama/desafiotecnicoelitedevbackend:latest
+docker pull isacgama/desafiotecnicoelitedevfrontend:latest
+
+# Executar backend
+docker run -d -p 3000:3000 \
+  -e DATABASE_URL="postgresql://user:pass@host:5432/db" \
+  -e TMDB_API_KEY="sua_chave" \
+  -e PORT=3000 \
+  isacgama/desafiotecnicoelitedevbackend:latest
+
+# Executar frontend
+docker run -d -p 80:80 \
+  isacgama/desafiotecnicoelitedevfrontend:latest
+```
+
+**Nota**: O frontend foi buildado com a URL da API de produção. Para desenvolvimento local, você precisará buildar uma nova imagem com `--build-arg VITE_API_URL=http://localhost:3000/api`
+
+## �📚 Documentação da API TMDb
 
 - [The Movie Database API](https://developers.themoviedb.org/3)
 - [Obter chave de API](https://www.themoviedb.org/settings/api)
@@ -440,6 +476,37 @@ Este é um projeto de desafio técnico. Para melhorias ou sugestões, sinta-se l
 ## 📄 Licença
 
 ISC
+
+## 🌐 Deploy em Produção
+
+A aplicação está disponível publicamente e hospedada na **Oracle Cloud Infrastructure (OCI)**:
+
+### 🔗 URLs de Acesso:
+
+- **Frontend**: [https://desafiotecnicoelitedevfrontend.isacgama.tech/](https://desafiotecnicoelitedevfrontend.isacgama.tech/)
+- **Backend API**: [https://desafiotecnicoelitedevbackend.isacgama.tech/](https://desafiotecnicoelitedevbackend.isacgama.tech/)
+
+### 🐳 Imagens Docker Públicas:
+
+As imagens utilizadas no deploy estão disponíveis no Docker Hub:
+
+- **Frontend**: [`isacgama/desafiotecnicoelitedevfrontend`](https://hub.docker.com/r/isacgama/desafiotecnicoelitedevfrontend)
+- **Backend**: [`isacgama/desafiotecnicoelitedevbackend`](https://hub.docker.com/r/isacgama/desafiotecnicoelitedevbackend)
+
+### ⚙️ Infraestrutura:
+
+- **Cloud Provider**: Oracle Cloud Infrastructure (OCI)
+- **Arquitetura**: Multi-arquitetura (x86_64 e ARM64)
+- **Banco de Dados**: PostgreSQL
+- **Container Runtime**: Docker
+
+Você pode usar as mesmas imagens para fazer deploy em qualquer ambiente que suporte Docker!
+
+```bash
+# Pull das imagens
+docker pull isacgama/desafiotecnicoelitedevfrontend:latest
+docker pull isacgama/desafiotecnicoelitedevbackend:latest
+```
 
 ## 👨‍💻 Autor
 

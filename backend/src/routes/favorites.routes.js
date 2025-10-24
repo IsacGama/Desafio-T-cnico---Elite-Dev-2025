@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { FavoriteController } from "../controllers/favorite.controller";
+import { FavoriteController } from "../controllers/favorite.controller.js";
 
 const router = Router();
 

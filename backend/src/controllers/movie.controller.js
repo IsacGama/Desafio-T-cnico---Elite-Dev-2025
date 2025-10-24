@@ -1,4 +1,4 @@
-import { tmdbService } from "../services/tmdb.service";
+import { tmdbService } from "../services/tmdb.service.js";
 
 export class MovieController {
   static async search(req, res) {

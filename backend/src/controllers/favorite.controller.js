@@ -1,4 +1,4 @@
-import { prisma } from "../prisma/client";
+import { prisma } from "../prisma/client.js";
 import { randomUUID } from "crypto";
 
 export class FavoriteController {
@@ -6,14 +6,17 @@ export class FavoriteController {
     const { userId } = req.query;
     if (!userId) return res.status(400).json({ error: "userId obrigatório" });
 
-    const favorites = await prisma.favorite.findMany({ where: { userId: String(userId) } });
+    const favorites = await prisma.favorite.findMany({
+      where: { userId: String(userId) },
+    });
     res.json(favorites);
   }
 
   static async add(req, res) {
     const { userId, movieId, title, posterPath, rating } = req.body;
 
-    if (!userId || !movieId) return res.status(400).json({ error: "Campos obrigatórios faltando" });
+    if (!userId || !movieId)
+      return res.status(400).json({ error: "Campos obrigatórios faltando" });
 
     const fav = await prisma.favorite.create({
       data: { userId, movieId, title, posterPath, rating },
@@ -34,7 +37,7 @@ export class FavoriteController {
     const token = randomUUID();
 
     await prisma.share.create({
-      data: { userId, token, movieIds: favorites.map(f => f.movieId) },
+      data: { userId, token, movieIds: favorites.map((f) => f.movieId) },
     });
 
     res.json({ link: `/share/${token}` });

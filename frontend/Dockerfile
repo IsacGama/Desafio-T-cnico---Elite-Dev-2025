@@ -15,6 +15,10 @@ RUN pnpm install --frozen-lockfile
 # Copiar código fonte
 COPY . .
 
+# Definir variável de ambiente para o build
+ARG VITE_API_URL=http://localhost:3000/api
+ENV VITE_API_URL=$VITE_API_URL
+
 # Build da aplicação
 RUN pnpm build
 
