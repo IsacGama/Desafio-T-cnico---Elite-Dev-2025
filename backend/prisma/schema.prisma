@@ -1,0 +1,26 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Favorite {
+  id         Int      @id @default(autoincrement())
+  userId     String
+  movieId    Int
+  title      String
+  posterPath String?
+  rating     Float?
+  createdAt  DateTime @default(now())
+}
+
+model Share {
+  id         Int      @id @default(autoincrement())
+  token      String   @unique
+  userId     String
+  movieIds   Json
+  createdAt  DateTime @default(now())
+}

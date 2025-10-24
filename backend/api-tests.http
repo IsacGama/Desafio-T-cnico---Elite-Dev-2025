@@ -1,0 +1,91 @@
+### Variáveis
+@baseUrl = http://localhost:3234
+@userId = user123
+
+###############################################
+# FILMES
+###############################################
+
+### 1. Buscar filmes por termo
+GET {{baseUrl}}/api/movies/search?q=Matrix
+Content-Type: application/json
+
+### 2. Buscar filmes - outro exemplo
+GET {{baseUrl}}/api/movies/search?q=Inception
+Content-Type: application/json
+
+### 3. Detalhes de um filme específico (Matrix - ID: 603)
+GET {{baseUrl}}/api/movies/603
+Content-Type: application/json
+
+### 4. Detalhes de outro filme (Inception - ID: 27205)
+GET {{baseUrl}}/api/movies/27205
+Content-Type: application/json
+
+###############################################
+# FAVORITOS
+###############################################
+
+### 5. Adicionar filme aos favoritos
+POST {{baseUrl}}/api/favorites
+Content-Type: application/json
+
+{
+  "userId": "{{userId}}",
+  "movieId": 603,
+  "title": "The Matrix",
+  "posterPath": "/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg",
+  "rating": 8.7
+}
+
+### 6. Adicionar outro favorito
+POST {{baseUrl}}/api/favorites
+Content-Type: application/json
+
+{
+  "userId": "{{userId}}",
+  "movieId": 27205,
+  "title": "Inception",
+  "posterPath": "/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg",
+  "rating": 8.8
+}
+
+### 7. Listar todos os favoritos do usuário
+GET {{baseUrl}}/api/favorites?userId={{userId}}
+Content-Type: application/json
+
+### 8. Remover um favorito (substitua :id pelo ID retornado)
+DELETE {{baseUrl}}/api/favorites/1
+Content-Type: application/json
+
+### 9. Compartilhar favoritos
+POST {{baseUrl}}/api/favorites/share
+Content-Type: application/json
+
+{
+  "userId": "{{userId}}"
+}
+
+### 10. Ver favoritos compartilhados (substitua :token pelo token retornado)
+GET {{baseUrl}}/api/favorites/share/515a8b6f-befc-41e1-89b5-fbbaacc32aaa
+Content-Type: application/json
+
+###############################################
+# TESTES DE ERRO
+###############################################
+
+### 11. Buscar sem query (deve retornar erro 400)
+GET {{baseUrl}}/api/movies/search
+Content-Type: application/json
+
+### 12. Listar favoritos sem userId (deve retornar erro 400)
+GET {{baseUrl}}/api/favorites
+Content-Type: application/json
+
+### 13. Adicionar favorito sem dados obrigatórios (deve retornar erro 400)
+POST {{baseUrl}}/api/favorites
+Content-Type: application/json
+
+{
+  "userId": "{{userId}}"
+}
